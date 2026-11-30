@@ -1,4 +1,4 @@
-import { snapshot, floating, returnCard, animateBoard } from './card-motion.js';
+import { snapshot, floating, returnCard, animateBoard, animateDeals } from './card-motion.js?v=2';
 
 class FitGameBoard extends HTMLElement {
     fitTo(table) {
@@ -27,8 +27,8 @@ class FitGameBoard extends HTMLElement {
 }
 if (!customElements.get('fit-game-board')) customElements.define('fit-game-board', FitGameBoard);
 
-export function attach(board, dotnet) {
-    board.parentElement.fitTo(board);
+export function attach(board, dotnet, animate = true) {
+    if (animate) board.parentElement.fitTo(board);
     let source, targets, version, pointer, x, y, grabX, grabY, ghost, before;
     const zone = e => e?.closest('[data-zone]');
     function clear() {
@@ -51,8 +51,8 @@ export function attach(board, dotnet) {
         const from = source.dataset.zone, to = el?.dataset.zone;
         if (!to) { cancel(); return; }
         pointer = null;
-        before = snapshot(board);
-        if (ghost && before.visible.has(from)) before.visible.get(from).rect = ghost.getBoundingClientRect();
+        before = animate ? snapshot(board) : {};
+        if (ghost && before.visible?.has(from)) before.visible.get(from).rect = ghost.getBoundingClientRect();
         dotnet.invokeMethodAsync('Drop', from, to, version).then(accepted => {
             if (!accepted) { before = null; cancel(); }
         }).catch(error => { before = null; cancel(); console.error('Could not submit card drop', error); });
@@ -71,7 +71,8 @@ export function attach(board, dotnet) {
         const first = before;
         before = null;
         clear();
-        if (first) animateBoard(board, first);
+        if (first && animate) animateBoard(board, first);
+        if (!animate) animateDeals(board, board.querySelector('.river-row'), board.querySelector('.draw-stack').getBoundingClientRect());
     });
     observer.observe(board, { attributes: true, attributeFilter: ['data-version'] });
     function placeGhost() {

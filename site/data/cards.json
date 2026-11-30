@@ -33,6 +33,7 @@
     },
     {
       "id": "library",
+      "paper": { "text": "After [study], you may take a [work] action that stockpiles at least 1 [wood]." },
       "name": "Library",
       "donation": { "name": "Ivory Statuette", "themes": { "culture": 10, "construction": 10 } },
       "quantity": 2,
@@ -60,6 +61,12 @@
     },
     {
       "id": "university",
+      "paper": {
+        "abilities": [{
+          "trigger": { "event": "build", "target": { "zone": "tableau", "state": "construction", "scope": "adjacent" } },
+          "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }]
+        }]
+      },
       "name": "University",
       "donation": { "name": "Jeweled Ring", "themes": { "construction": 10, "culture": 10 } },
       "quantity": 2,
@@ -98,6 +105,7 @@
     },
     {
       "id": "masons-lodge",
+      "paper": { "text": "After you build next to this, you may take a [work] action that stockpiles at least 1 [wood]." },
       "name": "Mason's Lodge",
       "donation": { "name": "Silver Goblet", "themes": { "construction": 10, "culture": 10 } },
       "quantity": 2,
@@ -157,6 +165,7 @@
     },
     {
       "id": "medical-garden",
+      "paper": { "omit": true },
       "name": "Medical Garden",
       "donation": { "name": "Silver Pendant", "themes": { "production": 10, "culture": 10 } },
       "quantity": 2,
@@ -183,6 +192,7 @@
     },
     {
       "id": "seed-archive",
+      "paper": { "omit": true },
       "name": "Seed Archive",
       "donation": { "name": "Ivory Coffer", "themes": { "production": 10, "culture": 10 } },
       "quantity": 2,
@@ -209,6 +219,8 @@
     },
     {
       "id": "infirmary",
+      "paper": { "text": "After a [build] action, you may tuck one stockpile card spent on that build.",
+        "abilities": [{ "trigger": { "event": "build_action" }, "optional": true, "effects": [{ "kind": "tuck_payment" }] }] },
       "name": "Infirmary",
       "donation": { "name": "Gilded Bowl", "themes": { "construction": 10, "culture": 10 } },
       "quantity": 2,
@@ -258,6 +270,8 @@
     },
     {
       "id": "treasury",
+      "paper": { "text": "At game end, gain 1 [vp] for each resource type in your stockpile.",
+        "abilities": [{ "trigger": { "event": "game_end" }, "effects": [{ "kind": "stock_types_vp" }] }] },
       "name": "Treasury",
       "donation": { "name": "Jeweled Crown", "themes": { "culture": 10, "construction": 10 } },
       "quantity": 2,
@@ -277,6 +291,9 @@
     },
     {
       "id": "scriptorium",
+      "paper": { "action": "study", "text": "After you build [culture] next to this, you may tuck one river card.",
+        "abilities": [{ "trigger": { "event": "build", "target": { "zone": "tableau", "state": "construction", "scope": "adjacent", "theme": "culture" } }, "optional": true,
+          "effects": [{ "kind": "move", "target": { "zone": "river" }, "to": "tucked" }] }] },
       "name": "Scriptorium",
       "donation": { "name": "Gold Brooch", "themes": { "culture": 10, "construction": 10 } },
       "quantity": 2,
@@ -376,6 +393,8 @@
     },
     {
       "id": "hospice",
+      "paper": { "text": "When built, stockpile from the top of the deck until you have at least 1 [wood] and 1 [stone].",
+        "abilities": [{ "trigger": { "event": "self_build" }, "effects": [{ "kind": "blind_stock", "until": { "wood": 1, "stone": 1 } }] }] },
       "name": "Hospice",
       "donation": { "name": "Silver Bowl", "themes": { "culture": 10, "production": 10 } },
       "quantity": 2,
@@ -395,6 +414,7 @@
     },
     {
       "id": "bee-yard",
+      "paper": { "text": "After you build [production], make a bonus build from hand." },
       "name": "Bee Yard",
       "donation": { "name": "Copper Bracelet", "themes": { "production": 10, "culture": 10 } },
       "quantity": 2,
@@ -437,6 +457,9 @@
     },
     {
       "id": "pottery",
+      "paper": { "text": "After you build next to this, you may exchange one stockpile card for one river card.",
+        "abilities": [{ "trigger": { "event": "build", "target": { "zone": "tableau", "state": "construction", "scope": "adjacent" } }, "optional": true,
+          "effects": [{ "kind": "exchange", "with": { "zone": "ressources" }, "target": { "zone": "river" } }] }] },
       "name": "Pottery",
       "donation": { "name": "Jeweled Goblet", "themes": { "production": 10, "construction": 10 } },
       "quantity": 2,
@@ -483,6 +506,8 @@
     },
     {
       "id": "wine-cellar",
+      "paper": { "action": "study", "text": "After [study], you may stockpile one single-yield card from hand.",
+        "abilities": [{ "trigger": { "event": "study_action" }, "optional": true, "effects": [{ "kind": "stock_single" }] }] },
       "name": "Wine Cellar",
       "donation": { "name": "Gold Goblet", "themes": { "production": 10, "culture": 10 } },
       "quantity": 2,
@@ -503,6 +528,9 @@
     },
     {
       "id": "market",
+      "paper": { "action": "study", "text": "After [study], you may exchange one stockpile card for one river card.",
+        "abilities": [{ "trigger": { "event": "study_action" }, "optional": true,
+          "effects": [{ "kind": "exchange", "with": { "zone": "ressources" }, "target": { "zone": "river" } }] }] },
       "name": "Market",
       "donation": { "name": "Silver Ring", "themes": { "production": 10, "culture": 10 } },
       "quantity": 2,
@@ -587,6 +615,7 @@
     },
     {
       "id": "craft-archive",
+      "paper": { "omit": true },
       "name": "Craft Archive",
       "donation": { "name": "Silver Chalice", "themes": { "construction": 10, "culture": 10 } },
       "quantity": 2,

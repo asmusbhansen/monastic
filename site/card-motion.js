@@ -42,17 +42,15 @@ export function returnCard(copy, home) {
     animation.onfinish = animation.oncancel = () => copy.remove();
 }
 
-export function animateBoard(board, before) {
+export function animateDeals(board, river, deck) {
     if (reduced()) return;
-    const after = snapshot(board);
     const deals = [...board.querySelectorAll('[data-deal]')];
-    const dealt = new Set(deals.map(el => el.dataset.deal));
-    const river = board.querySelector('.river-grid').children;
     // A flush may deal several distinct cards into the same position in one render.
     const duration = Math.max(100, Math.min(430, 1200 / Math.max(1, deals.length)));
     deals.forEach((template, i) => {
-        const slot = river[Number(template.dataset.slot)].lastElementChild;
-        const to = slot.getBoundingClientRect();
+        const cell = river.children[Number(template.dataset.slot)];
+        const slot = cell.lastElementChild;
+        const to = (slot ?? cell).getBoundingClientRect();
         const flight = document.createElement('div');
         flight.className = 'deal-flight';
         flight.inert = true;
@@ -63,14 +61,21 @@ export function animateBoard(board, before) {
         flight.append(back, front);
         document.body.append(flight);
         const options = { duration, delay:i * duration, easing:timing.easing, fill:'both' };
-        const travel = flight.animate([{ transform:offset(before.deck, to), opacity:0 },
+        const travel = flight.animate([{ transform:offset(deck, to), opacity:0 },
             { opacity:1, offset:.035 }, { transform:'none', opacity:1 }], options);
         back.animate([{ transform:'perspective(700px) rotateY(0deg)' }, { transform:'perspective(700px) rotateY(180deg)' }], options);
         front.animate([{ transform:'perspective(700px) rotateY(-180deg)' }, { transform:'perspective(700px) rotateY(0deg)' }], options);
         travel.onfinish = travel.oncancel = () => flight.remove();
-        if (slot.dataset.zone === template.dataset.deal)
+        if (slot?.dataset.zone === template.dataset.deal)
             slot.animate([{ opacity:0 }, { opacity:0 }], { duration:(i+1)*duration });
     });
+}
+
+export function animateBoard(board, before) {
+    if (reduced()) return;
+    const after = snapshot(board);
+    const dealt = new Set([...board.querySelectorAll('[data-deal]')].map(el => el.dataset.deal));
+    animateDeals(board, board.querySelector('.river-grid'), before.deck);
     for (const [id, last] of after.visible) {
         if (dealt.has(id) && last.el.closest('.river-grid')) continue;
         const previous = before.visible.get(id);
